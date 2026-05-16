@@ -5380,7 +5380,7 @@ function normalizeColorToken(color) {
   const trimmed = color.trim();
   if (!trimmed) return null;
   // 支持 var(--token, fallback) 形式，优先解析fallback
-  const varWithFallback = trimmed.match(/^var\(\s*--[^,)+]+,\s*([^)]+)\)/i);
+  const varWithFallback = trimmed.match(/^var\\(\\s*--[^,)+]+,\\s*([^)]+)\\)/i);
   if (varWithFallback && varWithFallback[1]) {
     const fallback = varWithFallback[1].trim();
     const normalizedFallback = normalizeColorToken(fallback);
@@ -5411,7 +5411,7 @@ function hexToRgb(color) {
 
 function parseRgbString(color) {
   if (typeof color !== 'string') return null;
-  const match = color.match(/rgba?\s*\(([^)]+)\)/i);
+  const match = color.match(/rgba?\\s*\\(([^)]+)\\)/i);
   if (!match) return null;
   const parts = match[1].split(',').map(p => parseFloat(p.trim())).filter(v => !Number.isNaN(v));
   if (parts.length < 3) return null;
@@ -5425,7 +5425,7 @@ function alphaFromColor(color) {
   if (raw.toLowerCase() === 'transparent') return 0;
 
   const extractAlpha = (source) => {
-    const match = source.match(/rgba?\s*\(([^)]+)\)/i);
+    const match = source.match(/rgba?\\s*\\(([^)]+)\\)/i);
     if (!match) return null;
     const parts = match[1].split(',').map(p => p.trim());
     if (source.toLowerCase().startsWith('rgba') && parts.length >= 2) {
@@ -5852,7 +5852,7 @@ function renderWordCloudFallback(canvas, items, reason) {
       const meta = document.createElement('small');
       meta.textContent = item.weight >= 0 && item.weight <= 1.5
         ? `${(item.weight * 100).toFixed(0)}%`
-        : item.weight.toFixed(1).replace(/\.0+$/, '').replace(/0+$/, '').replace(/\.$/, '');
+        : item.weight.toFixed(1).replace(/\\.0+$/, '').replace(/0+$/, '').replace(/\\.$/, '');
       badge.appendChild(meta);
     }
     return badge;

@@ -931,6 +931,12 @@ def index():
     """主页"""
     return render_template('index.html')
 
+@app.route('/health')
+def health():
+    """容器和负载均衡使用的轻量健康检查端点。"""
+    return jsonify({'status': 'ok'})
+
+
 @app.route('/api/status')
 def get_status():
     """获取所有应用状态"""
